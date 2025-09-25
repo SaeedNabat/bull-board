@@ -1,4 +1,4 @@
-import { Status } from '@bull-board/api/dist/typings/app';
+import { Status } from '@bull-board/api/typings/app';
 import React from 'react';
 import OverviewDropDownActions from '../../components/OverviewDropDownActions/OverviewDropDownActions';
 import { QueueCard } from '../../components/QueueCard/QueueCard';
@@ -14,9 +14,9 @@ export const OverviewPage = () => {
 
   actions.pollQueues();
 
-  const selectedStatus = query.get('status') as Status;
+  const selectedStatus = (query.get('status') as Status) || null;
   const filteredQueues =
-    queues?.filter((queue) => !selectedStatus || queue.counts[selectedStatus] > 0) || [];
+    queues?.filter((queue) => !selectedStatus || (selectedStatus in queue.counts && queue.counts[selectedStatus as Status] > 0)) || [];
 
   const {
     sortedQueues: queuesToView,

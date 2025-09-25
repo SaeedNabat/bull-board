@@ -6,7 +6,7 @@ import {
   HTTPMethod,
   IServerAdapter,
   UIConfig,
-} from '@bull-board/api/dist/typings/app';
+} from '@bull-board/api/typings/app';
 import ejs from 'ejs';
 import express, { Express, Request, Response, Router } from 'express';
 import { wrapAsync } from './helpers/wrapAsync';
@@ -57,7 +57,7 @@ export class ExpressAdapter implements IServerAdapter {
     routes.forEach((route) =>
       (Array.isArray(route.method) ? route.method : [route.method]).forEach(
         (method: HTTPMethod) => {
-          router[method](
+          (router as any)[method](
             route.route,
             wrapAsync(async (req: Request, res: Response) => {
               const response = await route.handler({
@@ -97,7 +97,7 @@ export class ExpressAdapter implements IServerAdapter {
       res.render(name, params);
     };
 
-    this.app[routeDef.method](routeDef.route, viewHandler);
+    (this.app as any)[routeDef.method](routeDef.route, viewHandler);
     return this;
   }
 

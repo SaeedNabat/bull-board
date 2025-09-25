@@ -27,6 +27,7 @@ export interface QueueActions {
     jobData: any,
     jobOptions: any
   ) => () => Promise<void>;
+  searchQueues: (query: string) => void;
 }
 
 export interface JobActions {

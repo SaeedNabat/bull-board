@@ -17,6 +17,7 @@ import { promoteAllHandler } from './handlers/promoteAll';
 import { updateJobDataHandler } from './handlers/updateJobData';
 import { pauseAllHandler } from './handlers/pauseAll';
 import { resumeAllHandler } from './handlers/resumeAll';
+import { searchJobsHandler } from './handlers/searchJobs';
 
 export const appRoutes: AppRouteDefs = {
   entryPoint: {
@@ -76,13 +77,13 @@ export const appRoutes: AppRouteDefs = {
     },
     {
       method: 'put',
-      route: '/api/queues/:queueName/:jobId/retry/:queueStatus',
-      handler: retryJobHandler,
+      route: '/api/queues/:queueName/:jobId/clean',
+      handler: cleanJobHandler,
     },
     {
       method: 'put',
-      route: '/api/queues/:queueName/:jobId/clean',
-      handler: cleanJobHandler,
+      route: '/api/queues/:queueName/:jobId/retry/:queueStatus',
+      handler: retryJobHandler,
     },
     {
       method: 'put',
@@ -93,6 +94,11 @@ export const appRoutes: AppRouteDefs = {
       method: 'patch',
       route: '/api/queues/:queueName/:jobId/update-data',
       handler: updateJobDataHandler,
+    },
+    {
+      method: 'get',
+      route: '/api/queues/:queueName/:status/search/:searchQuery',
+      handler: searchJobsHandler,
     },
   ],
 };

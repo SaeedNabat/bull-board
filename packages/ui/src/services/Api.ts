@@ -103,6 +103,25 @@ export class Api {
     });
   }
 
+  public searchJobs({
+    queueName,
+    status,
+    searchQuery,
+    page,
+    jobsPerPage,
+  }: {
+    queueName: string;
+    status: string;
+    searchQuery: string;
+    page: string;
+    jobsPerPage: number;
+  }): Promise<GetQueuesResponse> {
+    return this.axios.get(
+      `/queues/${encodeURIComponent(queueName)}/${encodeURIComponent(status)}/search/${encodeURIComponent(searchQuery)}`,
+      { params: { page, jobsPerPage } }
+    );
+  }
+
   public pauseQueue(queueName: string) {
     return this.axios.put(`/queues/${encodeURIComponent(queueName)}/pause`);
   }

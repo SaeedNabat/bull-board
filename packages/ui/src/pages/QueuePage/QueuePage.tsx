@@ -6,6 +6,7 @@ import { JobCard } from '../../components/JobCard/JobCard';
 import { Pagination } from '../../components/Pagination/Pagination';
 import { QueueActions } from '../../components/QueueActions/QueueActions';
 import { QueueDropdownActions } from '../../components/QueueDropdownActions/QueueDropdownActions';
+import { SearchBar } from '../../components/SearchBar/SearchBar';
 import { StatusMenu } from '../../components/StatusMenu/StatusMenu';
 import { StickyHeader } from '../../components/StickyHeader/StickyHeader';
 import { useActiveQueue } from '../../hooks/useActiveQueue';
@@ -32,7 +33,7 @@ const UpdateJobDataModalLazy = React.lazy(() =>
 export const QueuePage = () => {
   const { t } = useTranslation();
   const selectedStatus = useSelectedStatuses();
-  const { actions } = useQueues();
+  const { actions, searchQuery } = useQueues();
   const { actions: jobActions } = useJob();
   const queue = useActiveQueue();
   const modal = useModal<'addJob' | 'updateJobData'>();
@@ -65,6 +66,7 @@ export const QueuePage = () => {
                 />
               )}
             </div>
+            <SearchBar onSearch={actions.searchQueues} initialValue={searchQuery} />
             <Pagination pageCount={queue.pagination.pageCount} />
           </>
         }

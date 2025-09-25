@@ -16,16 +16,24 @@ import { useSettingsStore } from './useSettings';
 export type QueuesState = {
   queues: null | GetQueuesResponse['queues'];
   loading: boolean;
+  searchQuery: string;
+  isSearching: boolean;
   updateQueues(queues: GetQueuesResponse['queues']): void;
+  setSearchQuery(query: string): void;
+  setIsSearching(searching: boolean): void;
 };
 
 const useQueuesStore = create<QueuesState>((set) => ({
   queues: [],
   loading: true,
+  searchQuery: '',
+  isSearching: false,
   updateQueues: (queues: GetQueuesResponse['queues']) => set(() => ({ queues, loading: false })),
+  setSearchQuery: (query: string) => set(() => ({ searchQuery: query })),
+  setIsSearching: (searching: boolean) => set(() => ({ isSearching: searching })),
 }));
 
-export function useQueues(): Omit<QueuesState, 'updateQueues'> & { actions: QueueActions } {
+export function useQueues(): Omit<QueuesState, 'updateQueues' | 'setSearchQuery' | 'setIsSearching'> & { actions: QueueActions } {
   const query = useQuery();
   const { t } = useTranslation();
   const api = useApi();
@@ -39,29 +47,49 @@ export function useQueues(): Omit<QueuesState, 'updateQueues'> & { actions: Queu
     })
   );
 
-  const { queues, loading, updateQueues: setState } = useQueuesStore((state) => state);
+  const { queues, loading, searchQuery, isSearching, updateQueues: setState, setSearchQuery, setIsSearching } = useQueuesStore((state) => state);
   const { openConfirm } = useConfirm();
 
   const updateQueues = useCallback(
     () =>
-      api
-        .getQueues({
-          activeQueue: activeQueueName || undefined,
-          status: activeQueueName ? selectedStatuses[activeQueueName] : undefined,
-          page: query.get('page') || '1',
-          jobsPerPage,
-        })
-        .then((data) => {
+      (async () => {
+        try {
+          const page = query.get('page') || '1';
+          const status = activeQueueName ? selectedStatuses[activeQueueName] : undefined;
+
+          let data: GetQueuesResponse;
+
+          if (searchQuery && activeQueueName && status) {
+            data = await api.searchJobs({
+              queueName: activeQueueName,
+              status: status,
+              searchQuery,
+              page,
+              jobsPerPage,
+            });
+          } else {
+            data = await api.getQueues({
+              activeQueue: activeQueueName || undefined,
+              status,
+              page,
+              jobsPerPage,
+            });
+          }
+
           setState(
             data.queues.map((queue) => {
               queue.displayName = queue.displayName || queue.name;
               return queue;
             })
           );
-        })
-        // eslint-disable-next-line no-console
-        .catch((error) => console.error('Failed to poll', error)),
-    [activeQueueName, jobsPerPage, selectedStatuses]
+        } catch (error) {
+          // eslint-disable-next-line no-console
+          console.error('Failed to poll', error);
+        } finally {
+          setIsSearching(false);
+        }
+      })(),
+    [activeQueueName, jobsPerPage, selectedStatuses, searchQuery]
   );
 
   const pollQueues = () =>
@@ -131,9 +159,17 @@ export function useQueues(): Omit<QueuesState, 'updateQueues'> & { actions: Queu
     confirmQueueActions
   );
 
+  const searchQueues = (query: string) => {
+    setSearchQuery(query);
+    setIsSearching(true);
+    updateQueues();
+  };
+
   return {
     queues,
     loading,
+    searchQuery,
+    isSearching,
     actions: {
       pauseAll,
       resumeAll,
@@ -146,6 +182,7 @@ export function useQueues(): Omit<QueuesState, 'updateQueues'> & { actions: Queu
       resumeQueue,
       emptyQueue,
       addJob,
+      searchQueues,
     },
   };
 }
