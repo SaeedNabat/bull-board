@@ -18,3 +18,23 @@
 .queueActions .button:focus > svg {
   fill: var(--accent-color-d1);
 }
+
+.retryDialog {
+  max-width: 360px;
+  width: 90%;
+}
+
+.retryDialogBody {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.retryRadioLabel {
+  display: block;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+.retryRadioLabel:last-child {
+  margin-bottom: 0;
+}

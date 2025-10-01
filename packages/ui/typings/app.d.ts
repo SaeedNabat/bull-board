@@ -13,7 +13,7 @@ export type SelectedStatuses = Record<AppQueue['name'], Status>;
 export interface QueueActions {
   pauseAll: () => Promise<void>;
   resumeAll: () => Promise<void>;
-  retryAll: (queueName: string, status: JobRetryStatus) => () => Promise<void>;
+  retryAll: (queueName: string, status: JobRetryStatus, order?: 'asc' | 'desc') => () => Promise<void>;
   promoteAll: (queueName: string) => () => Promise<void>;
   cleanAll: (queueName: string, status: JobCleanStatus) => () => Promise<void>;
   pauseQueue: (queueName: string) => () => Promise<void>;

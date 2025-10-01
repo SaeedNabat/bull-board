@@ -71,11 +71,11 @@ export function useQueues(): Omit<QueuesState, 'updateQueues'> & { actions: Queu
 
   const withConfirmAndUpdate = getConfirmFor(updateQueues, openConfirm);
 
-  const retryAll = (queueName: string, status: JobRetryStatus) =>
+  const retryAll = (queueName: string, status: JobRetryStatus, order?: 'asc' | 'desc') =>
     withConfirmAndUpdate(
-      () => api.retryAll(queueName, status),
+      () => api.retryAll(queueName, status, order),
       t('QUEUE.ACTIONS.CONFIRM.RETRY_ALL', { status }),
-      confirmQueueActions
+      false
     );
 
   const promoteAll = (queueName: string) =>
