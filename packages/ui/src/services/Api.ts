@@ -31,9 +31,14 @@ export class Api {
     return this.axios.get(`/queues`, { params: { activeQueue, status, page, jobsPerPage } });
   }
 
-  public retryAll(queueName: string, status: JobRetryStatus): Promise<void> {
-    return this.axios.put(
-      `/queues/${encodeURIComponent(queueName)}/retry/${encodeURIComponent(status)}`
+  public retryAll(
+    queueName: string,
+    status: JobRetryStatus,
+    params?: { order?: 'asc' | 'desc'; startDate?: string; endDate?: string }
+  ): Promise<void> {
+    return this.axios.post(
+      `/queues/${encodeURIComponent(queueName)}/retry/${encodeURIComponent(status)}`,
+      params
     );
   }
 

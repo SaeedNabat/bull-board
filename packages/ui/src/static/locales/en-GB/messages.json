@@ -156,5 +156,14 @@
     "TITLE": "Update job data",
     "UPDATE": "Update",
     "JOB_DATA": "Job data"
+  },
+  "RETRY_ALL": {
+    "TITLE": "Retry all {{status}} jobs",
+    "ORDER": "Retry order",
+    "ORDER_ASC": "Oldest to newest",
+    "ORDER_DESC": "Newest to oldest",
+    "START_DATE": "Start date/time (optional)",
+    "END_DATE": "End date/time (optional)",
+    "CONFIRM": "Retry"
   }
 }

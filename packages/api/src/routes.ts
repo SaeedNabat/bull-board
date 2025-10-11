@@ -45,7 +45,7 @@ export const appRoutes: AppRouteDefs = {
       handler: addJobHandler,
     },
     {
-      method: 'put',
+      method: 'post',
       route: '/api/queues/:queueName/retry/:queueStatus',
       handler: retryAllHandler,
     },
