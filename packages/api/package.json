@@ -1,6 +1,6 @@
 {
-  "name": "@bull-board/api",
-  "version": "6.13.0",
+  "name": "@saeed137799/bull-board-api",
+  "version": "1.0.3",
   "description": "A Dashboard server API built on top of bull or bullmq.",
   "keywords": [
     "bull",
@@ -12,7 +12,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/felixmosh/bull-board.git",
+    "url": "git+https://github.com/SaeedNabat/bull-board.git",
     "directory": "packages/api"
   },
   "license": "MIT",
@@ -48,7 +48,7 @@
     "supertest": "^7.1.4"
   },
   "peerDependencies": {
-    "@bull-board/ui": "6.13.0"
+    "@saeed137799/bull-board-ui": "1.0.3"
   },
   "publishConfig": {
     "access": "public"

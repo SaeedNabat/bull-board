@@ -1,4 +1,4 @@
-import { STATUSES } from '@bull-board/api/constants/statuses';
+import { STATUSES } from '@saeed137799/bull-board-api/constants/statuses';
 
 export const queueStatsStatusList = [
   STATUSES.active,

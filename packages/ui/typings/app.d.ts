@@ -4,9 +4,9 @@ import {
   JobCleanStatus,
   JobRetryStatus,
   Status,
-} from '@bull-board/api/typings/app';
+} from '@saeed137799/bull-board-api/typings/app';
 
-export { Status } from '@bull-board/api/typings/app';
+export { Status } from '@saeed137799/bull-board-api/typings/app';
 
 export type SelectedStatuses = Record<AppQueue['name'], Status>;
 

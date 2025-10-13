@@ -4,8 +4,8 @@ import {
   JobRetryStatus,
   RedisStats,
   Status,
-} from '@bull-board/api/typings/app';
-import { GetJobResponse, GetQueuesResponse } from '@bull-board/api/typings/responses';
+} from '@saeed137799/bull-board-api/typings/app';
+import { GetJobResponse, GetQueuesResponse } from '@saeed137799/bull-board-api/typings/responses';
 import Axios, { AxiosInstance, AxiosResponse } from 'axios';
 import { toast } from 'react-toastify';
 
@@ -38,7 +38,7 @@ export class Api {
   ): Promise<void> {
     return this.axios.post(
       `/queues/${encodeURIComponent(queueName)}/retry/${encodeURIComponent(status)}`,
-      params
+      params || {}
     );
   }
 

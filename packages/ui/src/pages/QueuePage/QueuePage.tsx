@@ -1,5 +1,5 @@
-import { STATUSES } from '@bull-board/api/constants/statuses';
-import type { AppJob, JobRetryStatus } from '@bull-board/api/typings/app';
+import { STATUSES } from '@saeed137799/bull-board-api/constants/statuses';
+import type { AppJob, JobRetryStatus } from '@saeed137799/bull-board-api/typings/app';
 import React, { Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { JobCard } from '../../components/JobCard/JobCard';

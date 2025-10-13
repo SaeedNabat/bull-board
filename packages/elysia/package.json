@@ -1,7 +1,7 @@
 {
-  "name": "@bull-board/elysia",
+  "name": "@saeed137799/bull-board-elysia",
   "type": "commonjs",
-  "version": "6.13.0",
+  "version": "1.0.3",
   "description": "A Elysia server adapter for Bull-Board dashboard.",
   "keywords": [
     "bull",
@@ -16,7 +16,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/felixmosh/bull-board.git",
+    "url": "git+https://github.com/SaeedNabat/bull-board.git",
     "directory": "packages/elysia"
   },
   "license": "MIT",
@@ -34,8 +34,8 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@bull-board/api": "6.13.0",
-    "@bull-board/ui": "6.13.0",
+    "@saeed137799/bull-board-api": "1.0.3",
+    "@saeed137799/bull-board-ui": "1.0.3",
     "ejs": "^3.1.10",
     "mimeV4": "npm:mime@^4.0.7"
   },

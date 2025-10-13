@@ -1,5 +1,5 @@
-import { STATUSES } from '@bull-board/api/constants/statuses';
-import type { AppQueue, JobCleanStatus, JobRetryStatus, Status } from '@bull-board/api/typings/app';
+import { STATUSES } from '@saeed137799/bull-board-api/constants/statuses';
+import type { AppQueue, JobCleanStatus, JobRetryStatus, Status } from '@saeed137799/bull-board-api/typings/app';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { QueueActions as QueueActionsType } from '../../../typings/app';
@@ -47,8 +47,13 @@ export const QueueActions = ({ status, actions, queue, allowRetries }: QueueActi
     setRetryModalOpen(true);
   };
 
-  const handleRetryConfirm = (params: RetryAllParams) => {
-    actions.retryAll(queue.name, retryStatus, params)();
+  const handleRetryConfirm = async (params: RetryAllParams) => {
+    try {
+      await actions.retryAll(queue.name, retryStatus, params)();
+      setRetryModalOpen(false);
+    } catch (error) {
+      console.error('Failed to retry jobs:', error);
+    }
   };
 
   return (

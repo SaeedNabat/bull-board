@@ -1,4 +1,4 @@
-import type { AppJob } from '@bull-board/api/typings/app';
+import type { AppJob } from '@saeed137799/bull-board-api/typings/app';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TabsType } from '../../../../hooks/useDetailsTabs';

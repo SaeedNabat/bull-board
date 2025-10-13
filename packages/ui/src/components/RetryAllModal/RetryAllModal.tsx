@@ -1,4 +1,4 @@
-import type { JobRetryStatus } from '@bull-board/api/typings/app';
+import type { JobRetryStatus } from '@saeed137799/bull-board-api/typings/app';
 import React, { FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../Button/Button';
@@ -36,7 +36,6 @@ export const RetryAllModal = ({ open, onClose, status, onConfirm }: RetryAllModa
     };
 
     onConfirm(params);
-    onClose();
   };
 
   const handleClose = () => {

@@ -1,6 +1,6 @@
 {
-  "name": "@bull-board/koa",
-  "version": "6.13.0",
+  "name": "@saeed137799/bull-board-koa",
+  "version": "1.0.3",
   "description": "A Koa.js server adapter for Bull-Board dashboard.",
   "keywords": [
     "bull",
@@ -14,7 +14,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/felixmosh/bull-board.git",
+    "url": "git+https://github.com/SaeedNabat/bull-board.git",
     "directory": "packages/koa"
   },
   "license": "MIT",
@@ -28,10 +28,10 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@bull-board/api": "6.13.0",
-    "@bull-board/ui": "6.13.0",
     "@koa/bodyparser": "^5.1.2",
     "@ladjs/koa-views": "^9.0.0",
+    "@saeed137799/bull-board-api": "1.0.3",
+    "@saeed137799/bull-board-ui": "1.0.3",
     "ejs": "^3.1.10",
     "koa": "^3.0.1",
     "koa-mount": "^4.2.0",
